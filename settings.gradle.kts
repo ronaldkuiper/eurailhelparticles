@@ -22,3 +22,4 @@ dependencyResolutionManagement {
 rootProject.name = "EurailHelpArticles"
 include(":app")
 include(":network")
+include(":cache")
