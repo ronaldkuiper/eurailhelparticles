@@ -8,6 +8,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import nl.newlin.eurailhelparticles.app.cache.AppCache
 import nl.newlin.eurailhelparticles.core.ui.navigation.AppNavigation
 import nl.newlin.eurailhelparticles.ui.theme.EurailHelpArticlesTheme
+import nl.newlin.eurailhelparticles.worker.WorkManagerScheduler
 
 class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3Api::class)
@@ -16,6 +17,9 @@ class MainActivity : ComponentActivity() {
         
         // Initialize cache
         AppCache.initialize(this)
+        
+        // Schedule daily cache refresh
+        WorkManagerScheduler.scheduleDailyCacheRefresh(this)
         
         enableEdgeToEdge()
         setContent {

@@ -8,6 +8,7 @@ import okhttp3.ResponseBody.Companion.toResponseBody
 import kotlin.random.Random
 
 class MockInterceptor : Interceptor {
+
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
         val path = request.url.encodedPath
@@ -16,8 +17,8 @@ class MockInterceptor : Interceptor {
         val delay = Random.nextLong(500, 2000)
         Thread.sleep(delay)
         
-        // 50% chance of server error
-        val shouldError = Random.nextFloat() < 0.5f
+        // 20% chance of server error
+        val shouldError = Random.nextFloat() < 0.2
         
         if (shouldError) {
             return Response.Builder()

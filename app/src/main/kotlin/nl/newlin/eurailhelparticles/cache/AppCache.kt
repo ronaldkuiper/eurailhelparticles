@@ -1,14 +1,14 @@
 package nl.newlin.eurailhelparticles.app.cache
 
 import android.content.Context
+import nl.newlin.eurailhelparticles.cache.Cache
 import nl.newlin.eurailhelparticles.cache.CacheFactory
-import nl.newlin.eurailhelparticles.cache.DiskCache
 
 /**
  * Singleton cache instance for the application
  */
 object AppCache {
-    private var instance: DiskCache? = null
+    private var instance: Cache? = null
     
     fun initialize(context: Context) {
         if (instance == null) {
@@ -20,7 +20,7 @@ object AppCache {
         }
     }
     
-    fun get(): DiskCache {
+    fun get(): Cache {
         return instance ?: throw IllegalStateException("AppCache not initialized. Call initialize() first.")
     }
 }
