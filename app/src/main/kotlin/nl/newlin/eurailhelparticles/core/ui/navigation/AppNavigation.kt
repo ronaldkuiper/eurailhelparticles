@@ -18,8 +18,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import nl.newlin.eurailhelparticles.feature.detail.HelpArticleListScreen
-import nl.newlin.eurailhelparticles.feature.list.HelpArticleDetailScreen
+import nl.newlin.eurailhelparticles.feature.detail.HelpArticleDetailScreen
+import nl.newlin.eurailhelparticles.feature.list.HelpArticleListScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
