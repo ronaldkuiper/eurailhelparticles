@@ -1,0 +1,24 @@
+Eurrail android assignment
+
+This example app shows how a Android app could be made given the requirements
+The architecture is split in 3 modules;
+    - App; the core app and ui logic
+    - Network; contains a mocked retrofit api to fetch articles
+    - Cache; a kotlin multiplatform module with support for storing any json serializable to disk
+
+Used mvvm as the main architecture pattern and used sealed classes for the UI state
+Used compose navigation with typesafe classes
+
+Still todo:
+    - repository HelpArticleRepository exposed network model, this should be mapped to an internal model
+    - Both detail and list view has duplicate code about caching and loading,
+        this should be reusable logic
+    - The uiState could be made generic
+    - More unittest can be added
+    - There is still a glitch because both the initial load and onresume; so it will load twice
+
+
+Nice to haves, but not done
+    - No fancy app icon or splashScreen added
+    - Dependency injection like koin
+    - Not really focused on the look and feel. The app can look better

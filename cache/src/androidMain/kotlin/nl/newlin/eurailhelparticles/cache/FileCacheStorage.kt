@@ -15,6 +15,8 @@ class FileCacheStorage(
     override fun write(key: String, data: String, timestamp: Long) {
         try {
             val file = getCacheFile(key)
+            // this is simple, but elegant, we even support multiple newlines
+            // as the timestamp is stored first
             val content = "$timestamp\n$data"
             file.writeText(content)
         } catch (e: Exception) {
@@ -45,14 +47,6 @@ class FileCacheStorage(
         }
     }
     
-    override fun exists(key: String): Boolean {
-        return try {
-            getCacheFile(key).exists()
-        } catch (e: Exception) {
-            false
-        }
-    }
-    
     override fun remove(key: String) {
         try {
             val file = getCacheFile(key)
@@ -76,30 +70,7 @@ class FileCacheStorage(
         }
     }
     
-    override fun getAllKeys(): List<String> {
-        return try {
-            cacheDir.listFiles()
-                ?.filter { it.isFile && it.extension == "json" }
-                ?.map { it.nameWithoutExtension }
-                ?: emptyList()
-        } catch (e: Exception) {
-            emptyList()
-        }
-    }
-    
-    override fun getStats(): Pair<Int, Long> {
-        return try {
-            val files = cacheDir.listFiles()?.filter { it.isFile && it.extension == "json" } ?: emptyList()
-            val entryCount = files.size
-            val totalSize = files.sumOf { it.length() }
-            Pair(entryCount, totalSize)
-        } catch (e: Exception) {
-            Pair(0, 0L)
-        }
-    }
-    
     private fun getCacheFile(key: String): File {
-        val sanitizedKey = key.replace(Regex("[^a-zA-Z0-9._-]"), "_")
-        return File(cacheDir, "$sanitizedKey.json")
+        return File(cacheDir, "$key.json")
     }
 }

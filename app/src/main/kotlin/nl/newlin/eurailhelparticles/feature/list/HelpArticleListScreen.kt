@@ -7,15 +7,22 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -107,9 +114,45 @@ fun HelpArticleListScreen(onArticleClick: (HelpArticle) -> Unit) {
         when(val state = uitState) {
             is ListUiState.Error -> ErrorScreen(state.message, retry = { viewModel.loadArticles() })
             ListUiState.Loading -> LoadingScreen()
-            is ListUiState.Success -> ArticlesList(state.articles, onArticleClick)
+            is ListUiState.Success -> ArticlesListWithFilter(state.articles, onArticleClick)
         }
 
+    }
+}
+
+@Composable
+fun ArticlesListWithFilter(articles: List<HelpArticle>, onArticleClick: (HelpArticle) -> Unit) {
+    var filterText by remember { mutableStateOf("") }
+    
+    val filteredArticles = remember(articles, filterText) {
+        if (filterText.isBlank()) {
+            articles
+        } else {
+            articles.filter { article ->
+                article.title.contains(filterText, ignoreCase = true) ||
+                article.summery.contains(filterText, ignoreCase = true)
+            }
+        }
+    }
+    
+    Column {
+        OutlinedTextField(
+            value = filterText,
+            onValueChange = { filterText = it },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            placeholder = { Text("Search articles...") },
+            trailingIcon = {
+                if (filterText.isNotEmpty()) {
+                    IconButton(onClick = { filterText = "" }) {
+                        Icon(Icons.Default.Clear, contentDescription = "Clear")
+                    }
+                }
+            }
+        )
+        
+        ArticlesList(filteredArticles, onArticleClick)
     }
 }
 

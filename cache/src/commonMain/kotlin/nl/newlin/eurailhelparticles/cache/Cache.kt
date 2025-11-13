@@ -81,12 +81,4 @@ class Cache(
     fun clear() {
         storage.clear()
     }
-
-    fun getStats(): CacheStats {
-        val (entryCount, totalSize) = storage.getStats()
-        return CacheStats(
-            entryCount = entryCount,
-            totalSizeBytes = totalSize
-        )
-    }
 }
